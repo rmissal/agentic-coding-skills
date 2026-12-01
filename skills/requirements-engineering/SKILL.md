@@ -1,7 +1,12 @@
 ---
 name: requirements-engineering
 description: >-
-  Use this skill BEFORE building anything non-trivial — when the ask is vague, underspecified, or could reasonably be interpreted several ways, or when you're about to write code, a test, a script, or a config change and haven't nailed down exactly what "done" means. Turns a loose request into a verifiable specification through two phases: (A) reflect and challenge — restate the goal, surface hidden assumptions, list open questions, and push back on scope; (B) write a concise spec — problem, non-goals, target environment/system, inputs/outputs, acceptance criteria, and how each will be verified. Prevents building the wrong thing, which is now the most expensive failure mode. Do NOT use for trivial one-line changes where the requirement is already unambiguous.
+  Use BEFORE building anything non-trivial when the ask is vague,
+  underspecified, or ambiguous, or before coding/scripting/configuring without
+  clear "done" criteria. Runs two phases: (A) reflect, surface assumptions, ask
+  open questions, challenge scope; (B) write a concise verifiable spec (problem,
+  non-goals, inputs/outputs, acceptance criteria, verification). Do NOT use for
+  trivial, unambiguous one-line edits.
 user-invocable: true
 metadata:
   domain: >-

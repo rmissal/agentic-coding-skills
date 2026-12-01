@@ -16,10 +16,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install pyyaml
+        run: pip install pyyaml pytest
 
-      - name: Validate SKILL.md frontmatter
+      - name: Validate SKILL.md and agent frontmatter
         run: python scripts/validate_skill_frontmatter.py
 
-      - name: Portability & functional-domain audit
+      - name: Portability, progressive-disclosure & manifest audit
         run: python skills/skill-quality/scripts/skill_audit.py
+
+      - name: Run hook and audit unit tests
+        run: pytest tests/ -v

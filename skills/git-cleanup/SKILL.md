@@ -1,7 +1,11 @@
 ---
 name: git-cleanup
 description: >-
-  Use this skill to prune stale local git branches — the ones whose upstream was deleted after a PR merged and now linger as "[gone]" in `git branch -vv`. Runs across one repo or every repo in your machine-local projects-db roster, safely deletes only branches git itself reports as gone (never unmerged or current branches), and supports a dry-run to preview first. Resolves repo paths from projects-db.md, falling back to a REPO_PATHS environment variable or an explicit path argument. Use it when the user says "clean up branches", "prune merged branches", "my branch list is a mess", or after a batch of PRs has merged. Do NOT use for deleting remote branches or for any history-rewriting operation.
+  Use to prune stale local git branches whose upstream is "[gone]" after PR
+  merge ("clean up branches", "prune merged branches", "my branch list is a
+  mess"). Operates on one repo or all repos in projects-db.md / REPO_PATHS,
+  supports dry-run preview, and deletes only gone branches (never unmerged or
+  current). Do NOT use for deleting remote branches or rewriting git history.
 user-invocable: true
 metadata:
   domain: >-

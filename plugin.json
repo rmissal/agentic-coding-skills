@@ -1,0 +1,11 @@
+{
+  "name": "agentic-coding-skills",
+  "displayName": "Agentic Coding Skills",
+  "version": "1.1.0",
+  "description": "Portable engineering skills, deterministic safety hooks, always-on invariants, and a read-only code reviewer agent for clean, verified software delivery.",
+  "suggestedPrompts": [
+    "Review my current git diff with the code-reviewer agent",
+    "Finalize my changes, run checks, and open a pull request",
+    "Audit our skill library for portability and trigger quality"
+  ]
+}

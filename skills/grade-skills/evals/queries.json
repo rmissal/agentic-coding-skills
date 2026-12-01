@@ -1,0 +1,23 @@
+[
+  {"query": "grade whether all our skills trigger on the right prompts", "should_trigger": true},
+  {"query": "my coding skill isn't firing when I ask for refactors — test its trigger accuracy", "should_trigger": true},
+  {"query": "run the trigger eval loop and auto-optimize weak skill descriptions", "should_trigger": true},
+  {"query": "check for false positive skill triggers across the library", "should_trigger": true},
+  {"query": "evaluate this skill's description against its queries.json dataset", "should_trigger": true},
+  {"query": "score selection accuracy after editing my skill frontmatter", "should_trigger": true},
+  {"query": "run a periodic trigger health check on the skill library", "should_trigger": true},
+  {"query": "optimize the description of project-management so it triggers reliably", "should_trigger": true},
+  {"query": "why did test-quality misfire on a production code edit prompt", "should_trigger": true},
+  {"query": "measure precision and recall of our skill descriptions", "should_trigger": true},
+
+  {"query": "audit the skill library for leaked absolute paths or brand terms", "should_trigger": false},
+  {"query": "validate that every SKILL.md parses as strict YAML", "should_trigger": false},
+  {"query": "evaluate whether the agent's generated code meets our quality rubric", "should_trigger": false},
+  {"query": "create a brand new skill from scratch for database migrations", "should_trigger": false},
+  {"query": "refactor this Python module to use guard clauses", "should_trigger": false},
+  {"query": "open a pull request for my branch", "should_trigger": false},
+  {"query": "delete stale local git branches", "should_trigger": false},
+  {"query": "plan our MVP 1 roadmap and sprint tracks", "should_trigger": false},
+  {"query": "check if these unit tests are vacuous", "should_trigger": false},
+  {"query": "deploy our static site to the FTP server", "should_trigger": false}
+]

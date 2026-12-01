@@ -69,6 +69,16 @@ No secret fetching, no MCP-server build, no external services required.
 | `skill-creator` | *(upstream, installed at setup)* author/optimize skills | `/skill-creator` |
 | `mcp-builder` | *(upstream, installed at setup)* build MCP servers | `/mcp-builder` |
 
+## Architecture (Plugin + Cross-Agent Source of Truth)
+
+The repository serves simultaneously as:
+1. **An `agentskills.io` skill library** (`skills/*/SKILL.md` with Tier-3 `references/`, `scripts/`, and `evals/`).
+2. **A native plugin bundle** (`plugin.json`) that packages:
+   - **`skills/`** — all 11 skills with progressive disclosure (<150 lines per `SKILL.md`).
+   - **`hooks.json` + `scripts/hooks/`** — deterministic `PreToolUse` safety guardrails (`git-safety-guard`, `secrets-read-guard`, `ftp-upload-guard`).
+   - **`rules/AGENTS.md`** — concise always-on engineering invariants.
+   - **`agents/code-reviewer.md`** — scoped read-only code reviewer subagent.
+
 ## Using with other coding agents
 
 The `~/.agents/skills/` link and per-repo `.agents/skills` junction follow the

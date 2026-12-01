@@ -1,7 +1,11 @@
 ---
 name: projects-db
 description: >-
-  Use this skill to manage the machine-local roster of repositories you work in — the projects-db.md file that lets the other skills operate across many repos. Onboard a new repo (auto-detect its language, default branch, and which of its own standard docs hold its context), list the onboarded repos, refresh a stale entry, or resolve a project name to its path and context docs. Trigger it when the user says "onboard this repo", "add my project", "which projects do I have", "where is <project>", or when another skill needs a repo path and the roster is empty. The roster stores pointers only — per-repo context is always read from that repo's own README / ARCHITECTURE / CLAUDE / CONTRIBUTING, never copied here. Do NOT use it to store secrets, absolute-path secrets, or architecture notes.
+  Use to manage the machine-local repository roster in projects-db.md ("onboard
+  this repo", "add my project", "which projects do I have", "where is
+  <project>", or when another skill needs a repo path). Stores pointers only
+  (path, language, default branch, context doc locations) — never copies repo
+  architecture notes or stores secrets.
 user-invocable: true
 metadata:
   domain: >-

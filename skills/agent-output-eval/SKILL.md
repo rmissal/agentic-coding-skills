@@ -1,7 +1,12 @@
 ---
 name: agent-output-eval
 description: >-
-  Use this skill to systematically evaluate the quality of agent or skill output — when you need to judge whether an AI's answer, a skill's behavior, or a generated artifact meets a bar, and especially when checking many cases at once. Provides a repeatable harness: define evaluation cases (prompt + expected qualities + rubric), run them in parallel as independent evaluators, score each PASS / PARTIAL / FAIL / SKIP against explicit criteria, and roll up a summary table so regressions and weak spots are visible at a glance. The framework is domain-neutral — the adopting project supplies its own cases. Do NOT use to grade skill trigger descriptions specifically (use grade-skills) or to validate YAML frontmatter (use the frontmatter validator).
+  Use to systematically evaluate agent or skill output quality against explicit
+  criteria — especially across multiple cases. Runs independent parallel
+  evaluators over project-supplied cases (prompt + expected qualities + rubric),
+  scores each PASS / PARTIAL / FAIL / SKIP, and rolls up a severity-sorted
+  summary table. Do NOT use for skill trigger grading (use grade-skills) or YAML
+  frontmatter checks (use the frontmatter validator).
 user-invocable: false
 metadata:
   domain: >-

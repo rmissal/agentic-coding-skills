@@ -125,6 +125,25 @@ assemble "$REPO_ROOT/.agents/skills"
 if [ "$USER_SCOPE" = 1 ]; then
   assemble "$HOME/.claude/skills"
   assemble "$HOME/.agents/skills"
+  if [ -d "$HOME/.gemini/config" ] && [ -f "$REPO_ROOT/plugin.json" ]; then
+    echo "==> Registering Antigravity plugin"
+    if _is_windows; then
+      python -c "
+import json, pathlib, sys
+repo = pathlib.Path(sys.argv[1]).resolve()
+cfg = pathlib.Path.home() / '.gemini' / 'config' / 'plugins.json'
+data = json.loads(cfg.read_text(encoding='utf-8')) if cfg.exists() else {'entries': []}
+entries = data.setdefault('entries', [])
+entry = {'path': repo.parent.as_posix(), 'include_only': [repo.name]}
+if entry not in entries:
+    entries.append(entry)
+cfg.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+print('  [ok] registered in', cfg)
+" "$(cygpath -w "$REPO_ROOT")" || echo "  [warn] python unavailable; register $REPO_ROOT in ~/.gemini/config/plugins.json manually"
+    else
+      _link_dir "$HOME/.gemini/config/plugins/$(basename "$REPO_ROOT")" "$REPO_ROOT"
+    fi
+  fi
 else
   echo "==> Skipping user-scope links (--no-user-scope)"
 fi

@@ -1,7 +1,12 @@
 ---
 name: finalize-and-open-pr
 description: >-
-  Use this skill right before pushing code or opening a pull request — whenever the user says "finalize", "open a PR", "ship it", "raise the PR", or you've finished a change and are about to push. Runs a disciplined pre-push sequence: discover and run the repo's own formatters and linters, execute the relevant tests, walk a P1–P5 self-review checklist (correctness, scope, tests, style, security), write a clear PR title/body/test-plan, create a feature branch (never push to the default branch), open the PR via the `gh` CLI, and triage any automated bot-review comments by severity. Prevents the two most common failures: pushing unformatted/untested code, and rubber-stamping your own diff. Do NOT use for merging PRs or for mid-development commits — only at the finalize-and-open step.
+  Use right before pushing code or opening a PR ("finalize", "open a PR", "ship
+  it", "raise the PR"). Runs the repo's pinned formatters, linters, and tests,
+  walks a P1–P5 self-review (correctness, scope, tests, style, security),
+  creates a feature branch (never push to the default branch), opens a PR via
+  `gh` CLI or a Git-hosting MCP/API tool, and triages bot comments. Do NOT use
+  for merging PRs or mid-development commits.
 user-invocable: true
 metadata:
   domain: >-
@@ -71,12 +76,19 @@ git push -u origin <branch>
 ```
 
 ### Step 8 — Open the PR
-Prefer the `gh` CLI. Search for a PR template first (`.github/pull_request_template.md`
-or `.github/PULL_REQUEST_TEMPLATE/`) and follow it if present.
+Search for a PR template first (`.github/pull_request_template.md` or
+`.github/PULL_REQUEST_TEMPLATE/`) and follow it if present.
 
-```bash
-gh pr create --title "<concise title>" --body "<summary + test plan>"
-```
+1. **Prefer the `gh` CLI** when installed:
+   ```bash
+   gh pr create --title "<concise title>" --body "<summary + test plan>"
+   ```
+2. **Fallback when `gh` is unavailable**: use a connected Git-hosting MCP tool
+   or API integration (e.g., `create_pull_request`) to open the PR against the
+   default branch.
+3. **If neither CLI nor API is available**: keep the pushed feature branch,
+   print the remote compare/PR URL for the user, and stop. **Never** fall back
+   to merging or pushing directly to the default branch.
 
 The body must include:
 - **Summary** — what changed and why, in a few sentences.

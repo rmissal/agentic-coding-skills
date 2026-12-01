@@ -1,7 +1,12 @@
 ---
 name: skill-quality
 description: >-
-  Use this skill to audit the skill library against the qualities that make it portable and trustworthy, so they can't be bypassed or watered down over time. Runs the automated guardian (scripts/skill_audit.py): no leaked absolute paths, emails, usernames, or brand/company terms; no hardcoded model IDs or agent/tool names baked into skill prose; every SKILL.md declares its metadata.domain; no skill invents a per-repo context file instead of reading the repo's own docs; frontmatter validity delegated to the frontmatter validator. Then applies a review rubric for the non-greppable qualities — single-purpose, in-domain, general-not-coupled. Trigger it after editing any skill, before a release, in CI, or when reviewing a self-improvement change that might have caused scope-creep. Orthogonal to grade-skills (trigger quality) and the frontmatter validator (YAML validity); this skill owns portability + functional-domain integrity.
+  Use to audit the skill library for portability and functional-domain integrity
+  — after editing any skill, before a release, or in CI. Runs
+  scripts/skill_audit.py (no leaked paths/emails/brands, no hardcoded model IDs
+  or tool names in prose, required metadata.domain, frontmatter validation) and
+  reviews single-purpose scope discipline. Orthogonal to trigger grading
+  (grade-skills).
 user-invocable: true
 metadata:
   domain: >-
@@ -43,20 +48,24 @@ It fails (exit 1) on any of:
    adopter-supplied `portability-denylist.txt` at the repo root (one term per line).
    The committed repo ships **no** denylist of its own — staying brand-neutral even
    in its guard — so an adopter can add private terms without editing this skill.
-3. **Hardcoded model IDs or tool/agent names in skill prose** — patterns like
-   `claude-*`, `gpt-*`, `mcp__*`, or internal CLI names baked into a `SKILL.md`
-   body. This scans **prose/bodies**, not `scripts/` — a script legitimately
-   *defaulting* a model behind a `--model` flag is configurable and fine; a
-   `SKILL.md` that hardcodes "run against `claude-<some-version>`" is not portable.
+3. **Hardcoded model IDs or tool/agent names in prose** — patterns like
+   `claude-*`, `gpt-*`, `mcp__*`, or internal CLI names baked into `SKILL.md`,
+   `agents/*.md`, or `rules/*.md` bodies. This scans **prose/bodies**, not
+   `scripts/`.
 4. **Missing `metadata.domain`** — every `SKILL.md` must declare its one-line
    functional domain. Absent domain → fail.
 5. **Per-repo context files** — a skill that writes a bespoke per-repo context file
    (instead of reading the repo's own README/ARCHITECTURE/CLAUDE/CONTRIBUTING) is
    flagged. Per-repo context belongs in the repo's own docs; the only machine-local
    roster allowed is `projects-db.md`.
+6. **Progressive disclosure cap** — every `SKILL.md` must stay at or below 500
+   lines; bulky examples or per-language style sheets belong in `references/`.
+7. **Plugin, hook & eval manifest integrity** — `plugin.json` uses only allowed
+   top-level keys (`suggestedPrompts` ≤ 3), every local script referenced in
+   `hooks.json` exists, and every skill ships a valid `evals/queries.json`.
 
-Frontmatter validity is delegated: the audit invokes
-`scripts/validate_skill_frontmatter.py` and folds its result in.
+Frontmatter validity for both `skills/**/SKILL.md` and `agents/*.md` is delegated
+to `scripts/validate_skill_frontmatter.py` and folded in.
 
 ---
 

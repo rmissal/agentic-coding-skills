@@ -1,0 +1,44 @@
+{
+  "git-safety-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/hooks/git_safety_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "secrets-read-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|view_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/hooks/secrets_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "ftp-upload-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/hooks/ftp_upload_guard.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
