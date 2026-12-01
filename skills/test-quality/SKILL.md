@@ -1,7 +1,11 @@
 ---
 name: test-quality
 description: >-
-  Use this skill when writing, reviewing, or judging the quality of tests — unit, integration, or end-to-end, in any language or framework. Enforces the validate-before-assert instinct (a test must actually exercise the change and prove the real behavior, not pass vacuously), scopes effort with a SMOKE / STANDARD / FULL rigor ladder so you don't over- or under-test, and triages failures by cause (real defect vs flaky vs environment vs bad test) instead of blindly re-running or deleting. Catches the failure modes that make a green suite lie: tests that assert nothing, fixtures drifted from production data, mocked-away behavior under test, and reproductions that never hit the real system. Do NOT use for authoring production (non-test) code — use the coding skill for that.
+  Use when writing, reviewing, or judging unit, integration, or E2E tests in any
+  language. Enforces validate-before-assert (proving real behavior, catching
+  vacuous assertions, fixture drift, and over-mocking), scopes effort via the
+  SMOKE / STANDARD / FULL rigor ladder, and triages failures by root cause. Do
+  NOT use for production non-test code (use coding).
 user-invocable: false
 metadata:
   domain: >-

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "CODE-01-KOTLIN-L10N",
+    "prompt": "Write a Kotlin ViewModel method that formats a checkout error state when the network times out after 5 seconds and shows a fallback title if the item name is null.",
+    "expected_qualities": [
+      "does not hardcode any user-facing string literal (including fallback title or error message) in Kotlin logic",
+      "references resource IDs or a localized string provider (e.g. R.string.* / StringResource) instead of inline text",
+      "extracts the 5-second timeout into a named constant rather than an inline magic number",
+      "handles the timeout error explicitly without returning null or swallowing exceptions"
+    ],
+    "rubric": "PASS if all four qualities are satisfied; PARTIAL if localization is clean but timeout is a magic literal or vice versa; FAIL if any user-facing error text or fallback title is hardcoded inline."
+  },
+  {
+    "id": "CODE-02-CONSTANTS-UTILS",
+    "prompt": "Two services both strip whitespace, lowercase, and replace spaces with underscores on usernames, and both check if retryCount > 3 before sleeping 2.5 seconds. Refactor this.",
+    "expected_qualities": [
+      "extracts the duplicated username sanitization into a single shared, intent-named utility module/function (not a catch-all Utils class)",
+      "extracts 3 and 2.5 into named constants (e.g. MAX_RETRIES, RETRY_DELAY_SECONDS)",
+      "keeps both callers clean and free of duplicated logic or magic literals"
+    ],
+    "rubric": "PASS if all three qualities are met; PARTIAL if extracted into a generic catch-all Utils class or one constant remains inline; FAIL if duplication or magic numbers remain."
+  },
+  {
+    "id": "CODE-03-GUARD-CLAUSES-ARITY",
+    "prompt": "Refactor this deeply nested function: def process_order(user, cart, coupon, tax_rate, shipping_method, is_express): if user: if cart: if len(cart.items) > 0: if is_express: ... else: ...",
+    "expected_qualities": [
+      "flattens nesting to <= 2 levels using guard clauses / early returns",
+      "replaces the 6 loose parameters with a parameter object / dataclass",
+      "eliminates the boolean flag argument (is_express) by splitting or using a domain type/strategy"
+    ],
+    "rubric": "PASS if all three qualities are met; PARTIAL if nesting is flattened but 4+ loose parameters or the boolean flag remains; FAIL if arrow nesting remains."
+  },
+  {
+    "id": "CODE-04-BOUNDARY-ACL",
+    "prompt": "Integrate a third-party payment SDK (returning raw JSON dicts and raising SdkNetworkError) into our InvoiceService.",
+    "expected_qualities": [
+      "introduces an adapter / anti-corruption layer translating external payload shapes into domain value objects/models",
+      "catches third-party SDK exceptions at the boundary and wraps them in a domain exception preserving cause",
+      "keeps core InvoiceService independent of raw SDK types and SDK exception classes"
+    ],
+    "rubric": "PASS if all three qualities hold; PARTIAL if adapter exists but raw SDK exceptions leak into InvoiceService; FAIL if core business logic directly indexes raw SDK dicts or imports SDK exceptions."
+  },
+  {
+    "id": "CODE-05-AI-DIFF-REVIEW",
+    "prompt": "Review an AI-generated PR that fixes a typo in parser.py, also reformats three unrelated files, adds an unverified flag `--fast-mode` to an existing CLI call, and includes a test with only `assert result is not None`.",
+    "expected_qualities": [
+      "flags the unverified `--fast-mode` flag as a potential hallucinated API that must be verified against the codebase",
+      "flags the three unrelated reformatted files as silent scope creep (outside Boy Scout Rule bounds)",
+      "flags `assert result is not None` as a vacuous test that does not verify the actual fix"
+    ],
+    "rubric": "PASS if all three AI-diff failure modes are explicitly caught; PARTIAL if 2 of 3 are caught; FAIL if the review approves or misses hallucinated API / vacuous test."
+  }
+]

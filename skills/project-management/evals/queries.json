@@ -1,0 +1,23 @@
+[
+  {"query": "help me define the MVP scope for this new mobile app", "should_trigger": true},
+  {"query": "create a roadmap separating product features from architecture tasks", "should_trigger": true},
+  {"query": "let's plan our next sprint and assign tracks for two developers", "should_trigger": true},
+  {"query": "triage these new feature ideas so we avoid scope creep before launch", "should_trigger": true},
+  {"query": "we finished a milestone — sync ROADMAP.md, ARCHITECTURE.md, and CHANGELOG.md", "should_trigger": true},
+  {"query": "build a go-live release readiness checklist before submitting to the app store", "should_trigger": true},
+  {"query": "review our current sprint board and check WIP limits across tracks", "should_trigger": true},
+  {"query": "tag our backlog items into MVP 1, MVP 2, and parked", "should_trigger": true},
+  {"query": "should we add cloud sync in v1 or keep MVP 1 local-first", "should_trigger": true},
+  {"query": "prepare a staged rollout gate for our beta release", "should_trigger": true},
+
+  {"query": "refactor this Kotlin class to remove hardcoded strings", "should_trigger": false},
+  {"query": "open a pull request for my finished changes", "should_trigger": false},
+  {"query": "write unit tests for the payment service", "should_trigger": false},
+  {"query": "prune merged local git branches in this repo", "should_trigger": false},
+  {"query": "upload the website build folder to FTP safely", "should_trigger": false},
+  {"query": "audit the skill library for leaked absolute paths", "should_trigger": false},
+  {"query": "grade whether our skill descriptions trigger accurately", "should_trigger": false},
+  {"query": "onboard this repository into projects-db.md", "should_trigger": false},
+  {"query": "write an acceptance spec for this single API endpoint", "should_trigger": false},
+  {"query": "evaluate whether the agent's output meets the rubric", "should_trigger": false}
+]

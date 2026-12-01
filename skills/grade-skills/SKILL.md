@@ -1,7 +1,11 @@
 ---
 name: grade-skills
 description: >-
-  Use this skill to measure and improve how reliably skills trigger — whether each skill's description fires on the prompts it should and stays silent on the prompts it shouldn't. Runs a grading loop over the skill library: for each skill, it evaluates the trigger description against positive and negative example queries, scores selection accuracy, and can auto-optimize a weak description (rewriting it and re-grading until it improves). Use it after adding or editing a skill, when a skill misfires or fails to fire, or for a periodic library health check. Grades trigger correctness only — orthogonal to frontmatter YAML validity (the frontmatter validator) and to portability/domain integrity (skill-quality). Requires the upstream skill-creator skill and the `claude` CLI to be installed.
+  Use to measure and improve skill trigger accuracy — after editing a skill,
+  when a skill misfires or fails to fire, or for a library health check.
+  Evaluates each skill's description against positive/negative queries and can
+  auto-optimize weak descriptions. Grades trigger selection only — do NOT use
+  for YAML syntax (frontmatter validator) or portability audits (skill-quality).
 user-invocable: true
 metadata:
   domain: >-

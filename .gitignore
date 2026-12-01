@@ -40,3 +40,4 @@ Thumbs.db
 *.swp
 __pycache__/
 *.pyc
+.pytest_cache/
